@@ -1,6 +1,7 @@
 :root {
   font-family: system-ui, sans-serif;
-  color-scheme: light dark;
+  color: #1f3028;
+  background: #f6f8f2;
 }
 
 body {
@@ -8,7 +9,83 @@ body {
 }
 
 main {
-  max-width: 40rem;
+  max-width: 28rem;
   margin: 0 auto;
-  padding: 2rem 1rem;
+  padding: 2rem 1.25rem;
+}
+
+header p {
+  color: #53675b;
+}
+
+section {
+  margin: 2rem 0;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem;
+  text-align: center;
+}
+
+.weekday {
+  font-size: 0.75rem;
+  color: #53675b;
+}
+
+.day {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border-radius: 0.5rem;
+  background: #e7ece5;
+}
+
+.recorded,
+.legend-mark {
+  background: #367b4e;
+  color: white;
+}
+
+.today {
+  outline: 2px solid #1f3028;
+  outline-offset: -2px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+}
+
+.legend-mark {
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 0.2rem;
+}
+
+button {
+  width: 100%;
+  min-height: 3.5rem;
+  border: 0;
+  border-radius: 0.75rem;
+  background: #245e39;
+  color: white;
+  font: inherit;
+  font-weight: 600;
+}
+
+button:disabled {
+  opacity: 0.6;
+}
+
+.retry {
+  background: #e7ece5;
+  color: #1f3028;
+}
+
+.error {
+  color: #a12828;
 }
