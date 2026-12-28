@@ -41,8 +41,9 @@ docker compose up -d --build
 ```
 
 The service is available on `127.0.0.1:3142`; a Traefik route is not configured
-yet. Compose defaults to UID and GID 1000. Set `HABIT_UID` and `HABIT_GID` if
-the owner of `data/` uses different IDs.
+yet. Its dedicated `habit-at-proxy` network is intended for Traefik. Compose
+defaults to UID and GID 1000. Set `HABIT_UID` and `HABIT_GID` if the owner of
+`data/` uses different IDs.
 
 ## Rust checks
 

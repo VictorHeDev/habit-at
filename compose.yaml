@@ -14,3 +14,9 @@ services:
           create_host_path: false
     ports:
       - "127.0.0.1:3142:3141"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: habit-at-proxy
