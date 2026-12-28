@@ -102,7 +102,7 @@
       {/each}
       {#each calendarDays as { day, date, recorded } (date)}
         <span
-          class={['day', { recorded, today: date === todayKey }]}
+          class={{ day: true, recorded, today: date === todayKey }}
           aria-label="{date}: {recorded
             ? 'exercise recorded'
             : 'no exercise recorded'}"
