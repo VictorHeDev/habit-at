@@ -1,0 +1,22 @@
+services:
+  habit-at:
+    build: .
+    restart: unless-stopped
+    user: "${HABIT_UID:-1000}:${HABIT_GID:-1000}"
+    environment:
+      HABIT_DATA_PATH: /data/habits.json
+      HABIT_LISTEN_ADDR: 0.0.0.0:3141
+    volumes:
+      - type: bind
+        source: ./data
+        target: /data
+        bind:
+          create_host_path: false
+    ports:
+      - "127.0.0.1:3142:3141"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    name: habit-at-proxy

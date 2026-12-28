@@ -29,6 +29,22 @@ It provides `GET /health`, `GET /api/exercise`, and
 `PUT /api/exercise/YYYY-MM-DD` with a JSON body such as
 `{"exercised": true}`. The API is not authenticated.
 
+## Docker
+
+Create `data/` before starting the service. Compose mounts this directory at
+`/data`, so replacing the container does not replace the JSON file. The image
+build excludes `data/`.
+
+```sh
+mkdir -p data
+docker compose up -d --build
+```
+
+The service is available on `127.0.0.1:3142`; a Traefik route is not configured
+yet. Its dedicated `habit-at-proxy` network is intended for Traefik. Compose
+defaults to UID and GID 1000. Set `HABIT_UID` and `HABIT_GID` if the owner of
+`data/` uses different IDs.
+
 ## Rust checks
 
 ```sh
