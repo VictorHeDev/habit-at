@@ -54,7 +54,9 @@ async fn main() -> std::io::Result<()> {
     let path = std::env::var_os("HABIT_DATA_PATH")
         .filter(|path| !path.is_empty())
         .ok_or_else(|| std::io::Error::other("HABIT_DATA_PATH must be set"))?;
-    let listener = tokio::net::TcpListener::bind("127.0.0.1:3141").await?;
+    let address =
+        std::env::var("HABIT_LISTEN_ADDR").unwrap_or_else(|_| "127.0.0.1:3141".to_owned());
+    let listener = tokio::net::TcpListener::bind(&address).await?;
     axum::serve(listener, app(Arc::new(HabitStore::new(path)), "web/dist")).await
 }
 
