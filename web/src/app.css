@@ -22,6 +22,33 @@ section {
   margin: 2rem 0;
 }
 
+.month-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.month-header h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.nav-button {
+  width: auto;
+  min-height: auto;
+  padding: 0.25rem 0.75rem;
+  background: #e7ece5;
+  color: #1f3028;
+  font-size: 1.25rem;
+  line-height: 1;
+  border-radius: 0.5rem;
+}
+
+.nav-button:hover {
+  background: #d7dde2;
+}
+
 .calendar {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));

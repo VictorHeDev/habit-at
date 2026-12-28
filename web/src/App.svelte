@@ -2,6 +2,7 @@
   import { onMount } from 'svelte'
 
   let today = $state(new Date())
+  let viewDate = $state(new Date())
   let days = $state<string[]>([])
   let loading = $state(true)
   let loaded = $state(false)
@@ -17,19 +18,21 @@
 
   const todayKey = $derived(dateKey(today))
   const exercisedToday = $derived(days.includes(todayKey))
-  const monthLabel = $derived(
-    today.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }),
+  const viewMonthLabel = $derived(
+    viewDate.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }),
   )
-  const firstWeekday = $derived(
-    new Date(today.getFullYear(), today.getMonth(), 1).getDay(),
+  const viewFirstWeekday = $derived(
+    new Date(viewDate.getFullYear(), viewDate.getMonth(), 1).getDay(),
   )
-  const daysInMonth = $derived(
-    new Date(today.getFullYear(), today.getMonth() + 1, 0).getDate(),
+  const viewDaysInMonth = $derived(
+    new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 0).getDate(),
   )
   const calendarDays = $derived(
-    Array.from({ length: daysInMonth }, (_, i) => {
+    Array.from({ length: viewDaysInMonth }, (_, i) => {
       const day = i + 1
-      const date = dateKey(new Date(today.getFullYear(), today.getMonth(), day))
+      const date = dateKey(
+        new Date(viewDate.getFullYear(), viewDate.getMonth(), day),
+      )
       return { day, date, recorded: days.includes(date) }
     }),
   )
@@ -48,6 +51,14 @@
     } finally {
       loading = false
     }
+  }
+
+  function previousMonth() {
+    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1)
+  }
+
+  function nextMonth() {
+    viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1)
   }
 
   async function toggleToday() {
@@ -92,12 +103,24 @@
   </header>
 
   <section aria-labelledby="month-heading">
-    <h2 id="month-heading">{monthLabel}</h2>
+    <div class="month-header">
+      <button
+        onclick={previousMonth}
+        class="nav-button"
+        aria-label="Previous month"
+      >
+        ‹
+      </button>
+      <h2 id="month-heading">{viewMonthLabel}</h2>
+      <button onclick={nextMonth} class="nav-button" aria-label="Next month">
+        ›
+      </button>
+    </div>
     <div class="calendar">
       {#each ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as weekday (weekday)}
         <span class="weekday">{weekday}</span>
       {/each}
-      {#each Array.from({ length: firstWeekday }, (_, i) => i) as blank (blank)}
+      {#each Array.from({ length: viewFirstWeekday }, (_, i) => i) as blank (blank)}
         <span aria-hidden="true"></span>
       {/each}
       {#each calendarDays as { day, date, recorded } (date)}
