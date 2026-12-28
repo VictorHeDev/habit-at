@@ -1,0 +1,11 @@
+#!/bin/sh
+cargo fmt --all --check
+cargo clippy --all-targets --locked -- -D warnings
+cargo test --all-targets --locked
+
+cd web
+npm run format:check
+npm run lint
+npm run check
+npm test
+cd ..

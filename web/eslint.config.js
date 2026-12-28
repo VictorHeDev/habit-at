@@ -14,6 +14,11 @@ export default defineConfig(
     languageOptions: {
       globals: { ...globals.browser, ...globals.node },
     },
+    rules: {
+      '@typescript-eslint/no-unused-vars': 'error',
+      '@typescript-eslint/explicit-function-return-type': 'warn',
+      'no-console': 'warn',
+    },
   },
   {
     files: ['**/*.svelte'],

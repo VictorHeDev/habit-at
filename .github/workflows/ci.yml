@@ -23,6 +23,10 @@ jobs:
         run: cargo test --all-targets --locked
       - name: Build
         run: cargo build --locked
+      - name: Dependency license and vulnerability check
+        run: |
+          cargo install cargo-deny --locked --quiet
+          cargo deny check
   web:
     runs-on: ubuntu-latest
     defaults:
