@@ -54,6 +54,10 @@ cargo test --all-targets --locked
 cargo build --locked
 ```
 
+The Rust version is pinned in `rust-toolchain.toml`. To update it, change the
+channel to a specific stable release, run the checks above and `cargo deny check`,
+then open a PR. CI uses the same pin.
+
 ## Frontend checks
 
 ```sh
