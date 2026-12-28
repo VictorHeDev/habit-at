@@ -17,6 +17,7 @@
     "checkJs": true,
     "moduleDetection": "force",
     "strict": true,
+    "noUncheckedIndexedAccess": true,
     "noImplicitAny": true,
     "strictNullChecks": true,
     "noUnusedLocals": true,
