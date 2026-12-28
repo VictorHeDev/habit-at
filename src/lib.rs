@@ -6,15 +6,15 @@ use std::{
     sync::Mutex,
 };
 
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 use tempfile::NamedTempFile;
+use time::Date;
 
 #[derive(Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 struct HabitData {
     version: u8,
-    exercise: BTreeSet<NaiveDate>,
+    exercise: BTreeSet<Date>,
 }
 
 impl Default for HabitData {
@@ -39,7 +39,7 @@ impl HabitStore {
         }
     }
 
-    pub fn exercise_days(&self) -> io::Result<BTreeSet<NaiveDate>> {
+    pub fn exercise_days(&self) -> io::Result<BTreeSet<Date>> {
         let _guard = self
             .lock
             .lock()
@@ -47,18 +47,18 @@ impl HabitStore {
         Ok(self.read()?.exercise)
     }
 
-    pub fn set_exercised(&self, date: NaiveDate, exercised: bool) -> io::Result<()> {
+    pub fn set_exercised(&self, date: Date, exercised: bool) -> io::Result<()> {
         let _guard = self
             .lock
             .lock()
             .map_err(|_| io::Error::other("store lock poisoned"))?;
-        let mut data = self.read()?;
+        let mut stored = self.read()?;
         if exercised {
-            data.exercise.insert(date);
+            stored.exercise.insert(date);
         } else {
-            data.exercise.remove(&date);
+            stored.exercise.remove(&date);
         }
-        self.write(&data)
+        self.write(&stored)
     }
 
     fn read(&self) -> io::Result<HabitData> {
@@ -82,7 +82,7 @@ impl HabitStore {
             .path
             .parent()
             .filter(|p| !p.as_os_str().is_empty())
-            .unwrap_or(Path::new("."));
+            .unwrap_or_else(|| Path::new("."));
         let mut file = NamedTempFile::new_in(parent)?;
         serde_json::to_writer_pretty(&mut file, data)?;
         writeln!(file)?;
@@ -97,8 +97,8 @@ mod tests {
     use super::*;
     use std::{fs, sync::Arc, thread};
 
-    fn date(day: u32) -> NaiveDate {
-        NaiveDate::from_ymd_opt(2027, 1, day).unwrap()
+    fn date(day: u8) -> Date {
+        Date::from_calendar_date(2027, time::Month::January, day).unwrap()
     }
 
     #[test]

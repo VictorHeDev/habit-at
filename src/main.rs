@@ -6,9 +6,9 @@ use axum::{
     http::StatusCode,
     routing::{get, put},
 };
-use chrono::NaiveDate;
 use habit_at::HabitStore;
 use serde::Deserialize;
+use time::Date;
 use tower_http::services::ServeDir;
 
 fn app(store: Arc<HabitStore>, web_dir: impl AsRef<FilePath>) -> Router {
@@ -26,7 +26,7 @@ async fn health() -> &'static str {
 
 async fn exercise_days(
     State(store): State<Arc<HabitStore>>,
-) -> Result<Json<BTreeSet<NaiveDate>>, StatusCode> {
+) -> Result<Json<BTreeSet<Date>>, StatusCode> {
     store
         .exercise_days()
         .map(Json)
@@ -40,7 +40,7 @@ struct ExerciseUpdate {
 
 async fn set_exercised(
     State(store): State<Arc<HabitStore>>,
-    Path(date): Path<NaiveDate>,
+    Path(date): Path<Date>,
     Json(update): Json<ExerciseUpdate>,
 ) -> Result<StatusCode, StatusCode> {
     store

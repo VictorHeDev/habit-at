@@ -37,7 +37,7 @@
     }),
   )
 
-  async function loadDays() {
+  async function loadDays(): Promise<void> {
     loading = true
     error = ''
     try {
@@ -53,15 +53,15 @@
     }
   }
 
-  function previousMonth() {
+  function previousMonth(): void {
     viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() - 1, 1)
   }
 
-  function nextMonth() {
+  function nextMonth(): void {
     viewDate = new Date(viewDate.getFullYear(), viewDate.getMonth() + 1, 1)
   }
 
-  async function toggleToday() {
+  async function toggleToday(): Promise<void> {
     const date = dateKey(new Date())
     const exercised = !days.includes(date)
     today = new Date()
@@ -82,9 +82,9 @@
     }
   }
 
-  onMount(() => {
+  onMount((): (() => void) => {
     void loadDays()
-    const refreshDate = () => {
+    const refreshDate = (): void => {
       today = new Date()
     }
     const interval = setInterval(refreshDate, 60_000)
